@@ -1,0 +1,94 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0001-create-tables
+      author: lucas
+      changes:
+        - createTable:
+            tableName: board_column
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: position
+                  type: INT
+                  constraints:
+                    nullable: false
+        - createTable:
+            tableName: card
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(160)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: VARCHAR(2048)
+              - column:
+                  name: position
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: column_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: card
+            baseColumnNames: column_id
+            constraintName: fk_card_column
+            referencedTableName: board_column
+            referencedColumnNames: id
+            onDelete: CASCADE
+  - changeSet:
+      id: 0002-seed-data
+      author: chatgpt
+      changes:
+        - insert:
+            tableName: board_column
+            columns:
+              - column: {name: id, value: "00000000-0000-0000-0000-000000000001"}
+              - column: {name: name, value: "To Do"}
+              - column: {name: position, valueNumeric: 1}
+        - insert:
+            tableName: board_column
+            columns:
+              - column: {name: id, value: "00000000-0000-0000-0000-000000000002"}
+              - column: {name: name, value: "Doing"}
+              - column: {name: position, valueNumeric: 2}
+        - insert:
+            tableName: board_column
+            columns:
+              - column: {name: id, value: "00000000-0000-0000-0000-000000000003"}
+              - column: {name: name, value: "Done"}
+              - column: {name: position, valueNumeric: 3}
+        - insert:
+            tableName: card
+            columns:
+              - column: {name: id, value: "10000000-0000-0000-0000-000000000001"}
+              - column: {name: title, value: "Primeiro cartão"}
+              - column: {name: description, value: "Exemplo de tarefa"}
+              - column: {name: position, valueNumeric: 1}
+              - column: {name: column_id, value: "00000000-0000-0000-0000-000000000001"}
